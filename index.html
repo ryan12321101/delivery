@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delícias da Hora - Delivery de Lanches</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-burger"></i>
+                    <h1>Delícias da Hora</h1>
+                </div>
+                <button class="cart-button" id="cartButton">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Faça seu pedido agora!</h2>
+            <p>Lanches deliciosos, entrega rápida 🚀</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">Nosso Cardápio</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content cart-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Seu Carrinho</h2>
+                <button class="close-modal" id="closeCartModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems" class="cart-items">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div id="emptyCart" class="empty-cart">
+                    <i class="fas fa-shopping-basket"></i>
+                    <p>Seu carrinho está vazio</p>
+                    <small>Adicione produtos deliciosos!</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span class="total-price" id="cartTotal">R$ 0,00</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="checkoutButton">
+                    Finalizar Pedido
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content checkout-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-clipboard-list"></i> Finalizar Pedido</h2>
+                <button class="close-modal" id="closeCheckoutModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="customerName">
+                            <i class="fas fa-user"></i> Nome Completo
+                        </label>
+                        <input type="text" id="customerName" name="customerName" required placeholder="Digite seu nome completo">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">
+                            <i class="fas fa-phone"></i> WhatsApp / Telefone
+                        </label>
+                        <input type="tel" id="customerPhone" name="customerPhone" required placeholder="(00) 00000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAddress">
+                            <i class="fas fa-map-marker-alt"></i> Endereço Completo
+                        </label>
+                        <input type="text" id="customerAddress" name="customerAddress" required placeholder="Rua, número, bairro">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerComplement">
+                            <i class="fas fa-home"></i> Complemento (opcional)
+                        </label>
+                        <input type="text" id="customerComplement" name="customerComplement" placeholder="Apartamento, bloco, referência...">
+                    </div>
+                    <div class="order-summary">
+                        <h3><i class="fas fa-receipt"></i> Resumo do Pedido</h3>
+                        <div id="checkoutItems" class="checkout-items"></div>
+                        <div class="checkout-total">
+                            <span>Total:</span>
+                            <span class="total-price" id="checkoutTotal">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Ir para Pagamento
+                        <i class="fas fa-credit-card"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content payment-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-credit-card"></i> Forma de Pagamento</h2>
+                <button class="close-modal" id="closePaymentModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-options">
+                    <div class="payment-option" id="paymentCash">
+                        <div class="payment-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="payment-info">
+                            <h3>Dinheiro</h3>
+                            <p>Pagamento na entrega</p>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="payment-option" id="paymentPix">
+                        <div class="payment-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div class="payment-info">
+                            <h3>PIX</h3>
+                            <p>Pagamento instantâneo</p>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIX Modal -->
+    <div class="modal" id="pixModal">
+        <div class="modal-content pix-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-qrcode"></i> Pagamento PIX</h2>
+                <button class="close-modal" id="closePixModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="pix-content">
+                    <div class="pix-timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="pixTimer">10:00</span>
+                    </div>
+                    <div class="pix-qrcode">
+                        <div id="qrcodeContainer"></div>
+                    </div>
+                    <div class="pix-amount">
+                        <p>Valor a pagar:</p>
+                        <h3 id="pixAmount">R$ 0,00</h3>
+                    </div>
+                    <div class="pix-instructions">
+                        <h4><i class="fas fa-info-circle"></i> Como pagar:</h4>
+                        <ol>
+                            <li>Abra o app do seu banco</li>
+                            <li>Escolha pagar com PIX</li>
+                            <li>Escaneie o QR Code acima</li>
+                            <li>Confirme o pagamento</li>
+                        </ol>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="pixConfirmButton">
+                        Já Paguei
+                        <i class="fas fa-check"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-modal">
+            <div class="modal-body">
+                <div class="success-content">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>Pedido Enviado!</h2>
+                    <p>Você será redirecionado para o WhatsApp para finalizar seu pedido.</p>
+                    <div class="success-animation">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Produto adicionado ao carrinho!</span>
+    </div>
+
+    <!-- QRCode Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
